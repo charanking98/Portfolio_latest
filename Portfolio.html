@@ -1,0 +1,1647 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Charan Sai Maddineni — Healthcare AI Researcher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Sora:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+      integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #090909;
+        --bg2: #101010;
+        --surface: #161616;
+        --surface2: #1e1e1e;
+        --border: rgba(255, 255, 255, 0.07);
+        --accent: #50fa7b;
+        --accent-d: rgba(80, 250, 123, 0.1);
+        --accent-g: rgba(80, 250, 123, 0.18);
+        --text: #f0f0ee;
+        --text2: #9a9a96;
+        --text3: #505050;
+        --nav-bg: rgba(9, 9, 9, 0.8);
+      }
+      [data-theme="light"] {
+        --bg: #f5f5f7;
+        --bg2: #eaeaec;
+        --surface: #ffffff;
+        --surface2: #f0f0f2;
+        --border: rgba(0, 0, 0, 0.08);
+        --accent: #1a8c45;
+        --accent-d: rgba(26, 140, 69, 0.08);
+        --accent-g: rgba(26, 140, 69, 0.14);
+        --text: #1d1d1f;
+        --text2: #6e6e73;
+        --text3: #ababab;
+        --nav-bg: rgba(245, 245, 247, 0.8);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Sora", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+        transition:
+          background 0.3s,
+          color 0.3s;
+      }
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--text3);
+        border-radius: 3px;
+      }
+
+      /* ─── NAV ─── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 0 56px;
+        height: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        background: var(--nav-bg);
+        border-bottom: 1px solid var(--border);
+        transition: all 0.3s;
+      }
+      .nav-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .nav-logo span {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 36px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text2);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .theme-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 15px;
+        transition: border-color 0.2s;
+      }
+      .theme-btn:hover {
+        border-color: var(--accent);
+      }
+      .resume-btn {
+        font-size: 12px;
+        font-weight: 500;
+        padding: 8px 18px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        color: var(--text2);
+        text-decoration: none;
+        transition: all 0.2s;
+        letter-spacing: 0.04em;
+      }
+      .resume-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* ─── SECTION BASE ─── */
+      .section {
+        width: 100%;
+        padding: 128px 80px;
+      }
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+      .section-label {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .section-label::after {
+        content: "";
+        display: inline-block;
+        width: 32px;
+        height: 1px;
+        background: var(--accent);
+      }
+      .section-heading {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(38px, 5vw, 64px);
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+        color: var(--text);
+        margin-bottom: 20px;
+      }
+      .section-sub {
+        font-size: 16px;
+        color: var(--text2);
+        line-height: 1.75;
+        max-width: 520px;
+        font-weight: 300;
+        margin-bottom: 68px;
+      }
+
+      /* ─── REVEAL ─── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(36px);
+        transition:
+          opacity 0.75s ease,
+          transform 0.75s ease;
+      }
+      .reveal.on {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ─── HERO ─── */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 112px 80px 80px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      }
+      #hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: radial-gradient(
+          circle at 1px 1px,
+          rgba(255, 255, 255, 0.035) 1px,
+          transparent 0
+        );
+        background-size: 48px 48px;
+      }
+      .hero-orb {
+        position: absolute;
+        right: -80px;
+        top: 50%;
+        transform: translateY(-60%);
+        width: 680px;
+        height: 680px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(80, 250, 123, 0.07) 0%,
+          transparent 65%
+        );
+        animation: breathe 5s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: translateY(-60%) scale(1);
+          opacity: 0.7;
+        }
+        50% {
+          transform: translateY(-60%) scale(1.08);
+          opacity: 1;
+        }
+      }
+
+      .hero-eyebrow {
+        font-family: "Space Mono", monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+      .hero-eyebrow::before {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: var(--accent);
+        display: inline-block;
+      }
+      .hero-name {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(54px, 8.5vw, 104px);
+        font-weight: 900;
+        line-height: 0.93;
+        letter-spacing: -0.035em;
+        color: var(--text);
+        margin-bottom: 20px;
+      }
+      .hero-name-italic {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .hero-strapline {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(18px, 2.2vw, 26px);
+        font-weight: 400;
+        font-style: italic;
+        color: var(--text2);
+        margin-bottom: 36px;
+        max-width: 620px;
+        line-height: 1.45;
+      }
+      .hero-desc {
+        font-size: 15.5px;
+        line-height: 1.78;
+        color: var(--text2);
+        max-width: 560px;
+        margin: 0 auto 44px;
+        font-weight: 300;
+      }
+      .hero-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 48px;
+        justify-content: center;
+      }
+      .pill {
+        font-family: "Space Mono", monospace;
+        font-size: 10.5px;
+        padding: 6px 13px;
+        border-radius: 100px;
+        border: 1px solid var(--border);
+        color: var(--text2);
+        letter-spacing: 0.05em;
+        transition: all 0.2s;
+        cursor: default;
+      }
+      .pill:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .hero-ctas {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .btn-primary {
+        padding: 13px 30px;
+        background: var(--accent);
+        color: #000;
+        font-family: "Sora", sans-serif;
+        font-size: 13.5px;
+        font-weight: 600;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.22s;
+        letter-spacing: 0.02em;
+      }
+      .btn-primary:hover {
+        opacity: 0.82;
+        transform: translateY(-2px);
+      }
+      .btn-ghost {
+        padding: 13px 30px;
+        background: transparent;
+        color: var(--text);
+        font-family: "Sora", sans-serif;
+        font-size: 13.5px;
+        font-weight: 500;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.22s;
+      }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .scroll-cue {
+        position: absolute;
+        bottom: 44px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        color: var(--text3);
+        text-transform: uppercase;
+      }
+      .scroll-line {
+        width: 44px;
+        height: 1px;
+        background: var(--text3);
+        animation: pulse-line 2.2s ease-in-out infinite;
+      }
+      @keyframes pulse-line {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: scaleX(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scaleX(0.5);
+        }
+      }
+
+      /* ─── TICKER ─── */
+      .ticker-wrap {
+        overflow: hidden;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+        background: var(--bg2);
+      }
+      .ticker {
+        display: flex;
+        gap: 56px;
+        animation: tick 36s linear infinite;
+        width: max-content;
+      }
+      .tick-item {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text3);
+        white-space: nowrap;
+      }
+      .tick-item em {
+        color: var(--accent);
+        font-style: normal;
+        margin-right: 14px;
+      }
+      @keyframes tick {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ─── ABOUT ─── */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 88px;
+        align-items: start;
+      }
+      .about-quote {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(18px, 2vw, 24px);
+        font-style: italic;
+        line-height: 1.55;
+        color: var(--text);
+        margin-bottom: 32px;
+        padding-left: 22px;
+        border-left: 2px solid var(--accent);
+      }
+      .about-body {
+        font-size: 14.5px;
+        line-height: 1.85;
+        color: var(--text2);
+        font-weight: 300;
+      }
+      .about-body p + p {
+        margin-top: 18px;
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .stat-card {
+        padding: 22px;
+        background: var(--surface);
+        border-radius: 8px;
+        border: 1px solid var(--border);
+      }
+      .stat-n {
+        font-family: "Playfair Display", serif;
+        font-size: 42px;
+        font-weight: 700;
+        color: var(--accent);
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+      .stat-l {
+        font-size: 12px;
+        color: var(--text2);
+        line-height: 1.4;
+      }
+      .affil {
+        padding: 16px 20px;
+        background: var(--surface);
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 10px;
+      }
+      .affil-ico {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: var(--accent-d);
+        border: 1px solid rgba(80, 250, 123, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        flex-shrink: 0;
+      }
+      .affil-title {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+      .affil-sub {
+        font-size: 12px;
+        color: var(--text2);
+      }
+
+      /* ─── PROJECTS ─── */
+      .proj-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .proj-card {
+        background: var(--surface);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        padding: 30px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .proj-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          var(--accent-d) 0%,
+          transparent 55%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+      }
+      .proj-card:hover {
+        border-color: rgba(80, 250, 123, 0.28);
+        transform: translateY(-6px);
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+      }
+      .proj-card:hover::after {
+        opacity: 1;
+      }
+      .proj-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+      .proj-num {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        color: var(--accent);
+        letter-spacing: 0.1em;
+      }
+      .proj-badge {
+        font-size: 10px;
+        padding: 3px 10px;
+        border-radius: 100px;
+        background: var(--accent-d);
+        color: var(--accent);
+        border: 1px solid rgba(80, 250, 123, 0.22);
+        font-family: "Sora", sans-serif;
+        font-weight: 500;
+      }
+      .proj-title {
+        font-family: "Playfair Display", serif;
+        font-size: 21px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+        line-height: 1.2;
+      }
+      .proj-desc {
+        font-size: 13.5px;
+        color: var(--text2);
+        line-height: 1.72;
+        margin-bottom: 20px;
+        font-weight: 300;
+        flex: 1;
+      }
+      .proj-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 24px;
+      }
+      .tag {
+        font-family: "Space Mono", monospace;
+        font-size: 9.5px;
+        padding: 4px 9px;
+        border-radius: 4px;
+        background: var(--surface2);
+        color: var(--text3);
+        border: 1px solid var(--border);
+        letter-spacing: 0.04em;
+      }
+      .proj-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--accent);
+        text-decoration: none;
+        letter-spacing: 0.02em;
+        transition: gap 0.2s;
+        margin-top: auto;
+      }
+      .proj-link:hover {
+        gap: 12px;
+      }
+
+      /* ─── RESEARCH ─── */
+      .research-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 88px;
+      }
+      .area-row {
+        display: flex;
+        gap: 18px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .area-num {
+        font-family: "Space Mono", monospace;
+        font-size: 10.5px;
+        color: var(--accent);
+        flex-shrink: 0;
+        padding-top: 2px;
+      }
+      .area-name {
+        font-size: 14.5px;
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 5px;
+      }
+      .area-desc {
+        font-size: 12.5px;
+        color: var(--text2);
+        line-height: 1.65;
+        font-weight: 300;
+      }
+      .curr-card {
+        padding: 18px 20px;
+        background: var(--surface);
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        border-left: 2px solid var(--accent);
+        margin-bottom: 14px;
+      }
+      .curr-title {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 5px;
+      }
+      .curr-desc {
+        font-size: 12.5px;
+        color: var(--text2);
+        line-height: 1.65;
+        font-weight: 300;
+      }
+      .pub-card {
+        padding: 22px;
+        background: var(--surface);
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        margin-top: 24px;
+      }
+      .pub-label {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 16px;
+      }
+      .pub-item {
+        font-size: 13px;
+        color: var(--text2);
+        line-height: 1.65;
+      }
+      .pub-item + .pub-item {
+        margin-top: 16px;
+        border-top: 1px solid var(--border);
+        padding-top: 16px;
+      }
+      .pub-venue {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+
+      /* ─── SKILLS ─── */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+      }
+      .skill-col {
+        border-top: 1px solid var(--border);
+        padding: 28px 24px 28px 0;
+      }
+      .skill-group-title {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 18px;
+      }
+      .skill-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .skill-list li {
+        font-size: 13.5px;
+        color: var(--text2);
+        font-weight: 300;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .skill-list li::before {
+        content: "·";
+        color: var(--accent);
+        font-size: 16px;
+        line-height: 0;
+        flex-shrink: 0;
+        position: relative;
+        top: 2px;
+      }
+
+      /* ─── CONTACT ─── */
+      #contact {
+        text-align: center;
+      }
+      .contact-heading {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(44px, 7vw, 88px);
+        font-weight: 900;
+        line-height: 0.96;
+        letter-spacing: -0.035em;
+        color: var(--text);
+        margin-bottom: 28px;
+      }
+      .contact-heading em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .contact-sub {
+        font-size: 16px;
+        color: var(--text2);
+        max-width: 460px;
+        margin: 0 auto;
+        line-height: 1.72;
+        font-weight: 300;
+        margin-bottom: 52px;
+      }
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .clink {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 26px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        text-decoration: none;
+        color: var(--text2);
+        font-size: 13.5px;
+        font-weight: 500;
+        transition: all 0.22s;
+      }
+      .clink:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      /* ─── FOOTER ─── */
+      footer {
+        padding: 28px 80px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12.5px;
+        color: var(--text3);
+        font-family: "Space Mono", monospace;
+      }
+
+      /* ─── RESPONSIVE ─── */
+      @media (max-width: 1024px) {
+        .proj-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .skills-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        nav {
+          padding: 0 24px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .section {
+          padding: 80px 24px;
+        }
+        #hero {
+          padding: 96px 24px 72px;
+        }
+        .about-grid,
+        .research-grid {
+          grid-template-columns: 1fr;
+          gap: 56px;
+        }
+        .proj-grid {
+          grid-template-columns: 1fr;
+        }
+        .skills-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .scroll-cue {
+          left: 24px;
+        }
+        footer {
+          padding: 24px;
+          flex-direction: column;
+          gap: 6px;
+          text-align: center;
+        }
+      }
+      @media (max-width: 480px) {
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+        .stat-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect, useRef } = React;
+
+      /* ── Scroll-reveal hook ── */
+      function useInView(threshold = 0.1) {
+        const ref = useRef(null);
+        const [on, setOn] = useState(false);
+        useEffect(() => {
+          const obs = new IntersectionObserver(
+            ([e]) => {
+              if (e.isIntersecting) setOn(true);
+            },
+            { threshold },
+          );
+          if (ref.current) obs.observe(ref.current);
+          return () => obs.disconnect();
+        }, []);
+        return [ref, on];
+      }
+
+      function Reveal({ children, delay = 0, style = {} }) {
+        const [ref, on] = useInView();
+        return (
+          <div
+            ref={ref}
+            className={`reveal${on ? " on" : ""}`}
+            style={{ transitionDelay: `${delay}ms`, ...style }}
+          >
+            {children}
+          </div>
+        );
+      }
+
+      /* ── DATA ── */
+      const PROJECTS = [
+        {
+          num: "01",
+          badge: "🏆 1st Place · SIREN 2026",
+          title: "NeuraScan AI",
+          desc: "AI-powered brain MRI analysis platform detecting, classifying, and segmenting brain tumors using deep learning with automated clinical-style report generation.",
+          tags: [
+            "YOLOv8",
+            "U-Net++",
+            "React 18",
+            "Vite",
+            "Python",
+            "Deep Learning",
+            "Tailwind",
+          ],
+          link: "#",
+          label: "View Project",
+        },
+        {
+          num: "02",
+          badge: "F1 Score: 0.72 → 0.87",
+          title: "Metadata-Augmented AND",
+          desc: "LLM-based author identity resolution in biomedical literature. PubMed metadata enrichment strategies evaluated across 400+ author pairs using embedding and retrieval models.",
+          tags: [
+            "Python",
+            "Google Gemini",
+            "FAISS",
+            "Qwen3",
+            "SapBERT",
+            "PubMed API",
+            "NLP",
+          ],
+          link: "#",
+          label: "View Poster",
+        },
+        {
+          num: "03",
+          badge: "Agentic AI · Multi-Agent",
+          title: "mApIt Clinical Platform",
+          desc: "Clinical research intelligence platform featuring multi-agent orchestration, knowledge retrieval, and sponsor analytics across a four-pillar agent framework.",
+          tags: [
+            "Gemini",
+            "Groq",
+            "LangGraph",
+            "React",
+            "TypeScript",
+            "ClinicalTrials.gov",
+            "RAG",
+          ],
+          link: "#",
+          label: "View Demo",
+        },
+      ];
+
+      const AREAS = [
+        {
+          num: "01",
+          name: "Healthcare Artificial Intelligence",
+          desc: "Clinical decision support, medical imaging analysis, and patient outcome prediction systems.",
+        },
+        {
+          num: "02",
+          name: "Biomedical NLP & LLMs",
+          desc: "Large language models applied to text mining, author disambiguation, and clinical documents.",
+        },
+        {
+          num: "03",
+          name: "Multimodal Clinical AI",
+          desc: "Fusing chest X-rays with EHR time-series for early sepsis detection and clinical prediction.",
+        },
+        {
+          num: "04",
+          name: "Retrieval-Augmented Generation",
+          desc: "RAG pipelines for biomedical knowledge retrieval with FAISS and semantic embedding models.",
+        },
+        {
+          num: "05",
+          name: "Agentic AI Systems",
+          desc: "Multi-agent frameworks with orchestration layers, memory management, and cost-aware execution.",
+        },
+        {
+          num: "06",
+          name: "RNA Foundation Models",
+          desc: "Benchmarking foundation models for bioinformatics including OmniRNA and genomic analysis.",
+        },
+      ];
+
+      const CURR = [
+        {
+          title: "Author Name Disambiguation in Biomedical Literature",
+          desc: "LLM identity resolution using metadata enrichment across 400+ PubMed author pairs.",
+        },
+        {
+          title: "RNA Foundation Model Benchmarking (OmniRNA)",
+          desc: "Evaluating foundation model performance on RNA sequence modeling and bioinformatics tasks.",
+        },
+        {
+          title: "Multimodal AI for Early Sepsis Detection",
+          desc: "Fusing chest X-ray imaging with EHR temporal data for early deterioration prediction.",
+        },
+      ];
+
+      const SKILLS = [
+        {
+          group: "AI / ML",
+          items: [
+            "PyTorch",
+            "TensorFlow",
+            "Scikit-learn",
+            "YOLOv8",
+            "U-Net++",
+            "Foundation Models",
+          ],
+        },
+        {
+          group: "NLP / LLMs",
+          items: [
+            "Transformers",
+            "BioBERT",
+            "Google Gemini",
+            "LangChain",
+            "LangGraph",
+            "FAISS",
+            "RAG",
+          ],
+        },
+        {
+          group: "Healthcare AI",
+          items: [
+            "Medical Imaging",
+            "Clinical NLP",
+            "PubMed APIs",
+            "ClinicalTrials.gov",
+            "EHR Analysis",
+          ],
+        },
+        {
+          group: "Full-Stack",
+          items: [
+            "React 18",
+            "TypeScript",
+            "Python",
+            "Node.js",
+            "FastAPI",
+            "REST APIs",
+          ],
+        },
+        {
+          group: "Data & Cloud",
+          items: [
+            "PostgreSQL",
+            "MongoDB",
+            "AWS",
+            "Docker",
+            "Vector DBs",
+            "Data Pipelines",
+          ],
+        },
+      ];
+
+      const TICKS = [
+        "Healthcare AI",
+        "Biomedical NLP",
+        "Large Language Models",
+        "Author Name Disambiguation",
+        "Clinical Decision Support",
+        "Multimodal Learning",
+        "RAG Systems",
+        "Agentic AI",
+        "Medical Imaging",
+        "RNA Foundation Models",
+        "Sepsis Detection",
+        "Vector Databases",
+      ];
+
+      /* ── NAV ── */
+      function Nav({ theme, toggle }) {
+        return (
+          <nav>
+            <a href="#hero" className="nav-logo">
+              CSM<span>.</span>
+            </a>
+            <ul className="nav-links">
+              {["About", "Projects", "Research", "Skills", "Contact"].map(
+                (l) => (
+                  <li key={l}>
+                    <a href={`#${l.toLowerCase()}`}>{l}</a>
+                  </li>
+                ),
+              )}
+            </ul>
+            <div className="nav-right">
+              <a href="#" className="resume-btn">
+                Resume ↓
+              </a>
+              <button
+                className="theme-btn"
+                onClick={toggle}
+                title="Toggle theme"
+              >
+                {theme === "dark" ? "☀️" : "🌙"}
+              </button>
+            </div>
+          </nav>
+        );
+      }
+
+      /* ── HERO ── */
+      function Hero() {
+        return (
+          <section
+            id="hero"
+            className="section"
+            style={{ padding: "120px 80px 96px", maxWidth: "none" }}
+          >
+            <div className="hero-orb"></div>
+            <div>
+              <p className="hero-eyebrow">
+                Purdue University Northwest · D.Tech. Candidate · 2029
+              </p>
+            </div>
+            <div>
+              <h1 className="hero-name">
+                Charan Sai
+                <br />
+                <span className="hero-name-italic">Maddineni</span>
+              </h1>
+            </div>
+            <div>
+              <p className="hero-strapline">
+                Building AI Systems That Bridge
+                <br />
+                Research &amp; Real-World Impact.
+              </p>
+            </div>
+            <div>
+              <p className="hero-desc">
+                Doctor of Technology researcher and Software Engineer focused on
+                Healthcare AI, Biomedical NLP, Large Language Models, and
+                Multimodal Clinical Intelligence. I design intelligent systems
+                that transform complex biomedical data into actionable insights.
+              </p>
+            </div>
+            <div>
+              <div className="hero-pills">
+                {[
+                  "Healthcare AI",
+                  "Biomedical NLP",
+                  "LLMs",
+                  "Clinical AI",
+                  "Python",
+                  "Vector DBs",
+                  "Agentic AI",
+                ].map((p) => (
+                  <span key={p} className="pill">
+                    {p}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="hero-ctas">
+                <a href="#projects" className="btn-primary">
+                  View My Work →
+                </a>
+                <a href="#research" className="btn-ghost">
+                  Research &amp; Publications
+                </a>
+              </div>
+            </div>
+            <div className="scroll-cue">
+              <div className="scroll-line"></div>
+              Scroll
+            </div>
+          </section>
+        );
+      }
+
+      /* ── TICKER ── */
+      function Ticker() {
+        const doubled = [...TICKS, ...TICKS];
+        return (
+          <div className="ticker-wrap">
+            <div className="ticker">
+              {doubled.map((t, i) => (
+                <span key={i} className="tick-item">
+                  <em>✦</em>
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        );
+      }
+
+      /* ── ABOUT ── */
+      function About() {
+        return (
+          <section id="about" className="section">
+            <div className="container">
+              <Reveal>
+                <div className="section-label">About Me</div>
+                <h2 className="section-heading">
+                  Researcher &amp;
+                  <br />
+                  <em style={{ fontStyle: "italic" }}>Engineer.</em>
+                </h2>
+              </Reveal>
+              <div className="about-grid">
+                <div>
+                  <Reveal delay={80}>
+                    <blockquote className="about-quote">
+                      "The most impactful AI isn't built in isolation — it's
+                      built at the intersection of rigorous research and
+                      real-world clinical need."
+                    </blockquote>
+                  </Reveal>
+                  <Reveal delay={160}>
+                    <div className="about-body">
+                      <p>
+                        I'm a Doctor of Technology (D.Tech.) candidate at Purdue
+                        University Northwest, working under Dr. Keyuan Jiang on
+                        Healthcare AI, Biomedical NLP, and Multimodal Clinical
+                        Intelligence. My research bridges cutting-edge AI with
+                        tangible healthcare applications.
+                      </p>
+                      <p>
+                        Before my PhD, I built enterprise AI at Indiana
+                        University Health and Deloitte — delivering systems
+                        across healthcare, banking, and higher education. I
+                        bring a practitioner's intuition to research problems: I
+                        care about systems that actually work in clinical
+                        settings, not just on benchmarks.
+                      </p>
+                      <p>
+                        I presented at Days of Discovery 2026, won 1st Place at
+                        SIREN 2026, and continue publishing at the frontier of
+                        Healthcare AI. My work spans NLP pipelines, imaging
+                        models, foundation model benchmarking, and agentic
+                        systems.
+                      </p>
+                    </div>
+                  </Reveal>
+                </div>
+                <div>
+                  <Reveal delay={180}>
+                    <div className="stat-grid">
+                      <div className="stat-card">
+                        <div className="stat-n">3+</div>
+                        <div className="stat-l">Years Building AI Systems</div>
+                      </div>
+                      <div className="stat-card">
+                        <div className="stat-n">400+</div>
+                        <div className="stat-l">
+                          PubMed Author Pairs Processed
+                        </div>
+                      </div>
+                      <div className="stat-card">
+                        <div className="stat-n">0.87</div>
+                        <div className="stat-l">F1 on AND Research</div>
+                      </div>
+                      <div className="stat-card">
+                        <div className="stat-n">#1</div>
+                        <div className="stat-l">SIREN 2026 App Contest</div>
+                      </div>
+                    </div>
+                  </Reveal>
+                  <Reveal delay={260}>
+                    <div className="affil">
+                      <div className="affil-ico">🎓</div>
+                      <div>
+                        <div className="affil-title">
+                          Purdue University Northwest
+                        </div>
+                        <div className="affil-sub">
+                          D.Tech. Candidate · Advisor: Dr. Keyuan Jiang
+                        </div>
+                      </div>
+                    </div>
+                    <div className="affil">
+                      <div className="affil-ico">🏥</div>
+                      <div>
+                        <div className="affil-title">
+                          Indiana University Health
+                        </div>
+                        <div className="affil-sub">
+                          Former Software Engineer
+                        </div>
+                      </div>
+                    </div>
+                    <div className="affil">
+                      <div className="affil-ico">📊</div>
+                      <div>
+                        <div className="affil-title">Deloitte</div>
+                        <div className="affil-sub">
+                          Former Software Engineer
+                        </div>
+                      </div>
+                    </div>
+                  </Reveal>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      /* ── PROJECTS ── */
+      function Projects() {
+        return (
+          <section
+            id="projects"
+            className="section"
+            style={{ background: "var(--bg2)", maxWidth: "none" }}
+          >
+            <div className="container">
+              <Reveal>
+                <div className="section-label">Featured Work</div>
+                <h2 className="section-heading">
+                  Selected
+                  <br />
+                  <em style={{ fontStyle: "italic" }}>Projects.</em>
+                </h2>
+                <p className="section-sub">
+                  Research-driven AI systems built to solve real healthcare and
+                  biomedical challenges.
+                </p>
+              </Reveal>
+              <div className="proj-grid">
+                {PROJECTS.map((p, i) => (
+                  <Reveal key={p.num} delay={i * 110}>
+                    <div className="proj-card">
+                      <div className="proj-meta">
+                        <span className="proj-num">{p.num}</span>
+                        <span className="proj-badge">{p.badge}</span>
+                      </div>
+                      <h3 className="proj-title">{p.title}</h3>
+                      <p className="proj-desc">{p.desc}</p>
+                      <div className="proj-tags">
+                        {p.tags.map((t) => (
+                          <span key={t} className="tag">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                      <a href={p.link} className="proj-link">
+                        {p.label} <span>→</span>
+                      </a>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      /* ── RESEARCH ── */
+      function Research() {
+        return (
+          <section id="research" className="section">
+            <div className="container">
+              <Reveal>
+                <div className="section-label">Research</div>
+                <h2 className="section-heading">
+                  Focus &amp;
+                  <br />
+                  <em style={{ fontStyle: "italic" }}>Current Work.</em>
+                </h2>
+                <p className="section-sub">
+                  Doctoral research at the intersection of AI, biomedicine, and
+                  clinical intelligence at Purdue University Northwest.
+                </p>
+              </Reveal>
+              <div className="research-grid">
+                <div>
+                  <Reveal>
+                    <p
+                      style={{
+                        fontFamily: "Space Mono",
+                        fontSize: "10px",
+                        letterSpacing: "0.14em",
+                        textTransform: "uppercase",
+                        color: "var(--text2)",
+                        marginBottom: "22px",
+                      }}
+                    >
+                      Research Areas
+                    </p>
+                    {AREAS.map((a, i) => (
+                      <Reveal key={a.num} delay={i * 55}>
+                        <div className="area-row">
+                          <span className="area-num">{a.num}</span>
+                          <div>
+                            <div className="area-name">{a.name}</div>
+                            <div className="area-desc">{a.desc}</div>
+                          </div>
+                        </div>
+                      </Reveal>
+                    ))}
+                  </Reveal>
+                </div>
+                <div>
+                  <Reveal delay={100}>
+                    <p
+                      style={{
+                        fontFamily: "Space Mono",
+                        fontSize: "10px",
+                        letterSpacing: "0.14em",
+                        textTransform: "uppercase",
+                        color: "var(--text2)",
+                        marginBottom: "22px",
+                      }}
+                    >
+                      Active Projects
+                    </p>
+                    {CURR.map((c, i) => (
+                      <div key={i} className="curr-card">
+                        <div className="curr-title">{c.title}</div>
+                        <div className="curr-desc">{c.desc}</div>
+                      </div>
+                    ))}
+                    <div className="pub-card">
+                      <div className="pub-label">
+                        Publications &amp; Presentations
+                      </div>
+                      <div className="pub-item">
+                        <div className="pub-venue">
+                          Days of Discovery 2026 · Purdue University Northwest
+                        </div>
+                        <div>
+                          Presented: Metadata-Augmented Author Name
+                          Disambiguation in Biomedical Literature using LLMs and
+                          PubMed enrichment strategies.
+                        </div>
+                      </div>
+                      <div className="pub-item">
+                        <div className="pub-venue">
+                          SIREN 2026 App Development Contest · 1st Place
+                        </div>
+                        <div>
+                          NeuraScan AI — Brain MRI Analysis Platform with deep
+                          learning segmentation and clinical report generation.
+                        </div>
+                      </div>
+                    </div>
+                  </Reveal>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      /* ── SKILLS ── */
+      function Skills() {
+        return (
+          <section
+            id="skills"
+            className="section"
+            style={{ background: "var(--bg2)", maxWidth: "none" }}
+          >
+            <div className="container">
+              <Reveal>
+                <div className="section-label">Expertise</div>
+                <h2 className="section-heading">
+                  Skills &amp;
+                  <br />
+                  <em style={{ fontStyle: "italic" }}>Technologies.</em>
+                </h2>
+              </Reveal>
+              <Reveal delay={80}>
+                <div className="skills-grid">
+                  {SKILLS.map((sg) => (
+                    <div key={sg.group} className="skill-col">
+                      <div className="skill-group-title">{sg.group}</div>
+                      <ul className="skill-list">
+                        {sg.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+            </div>
+          </section>
+        );
+      }
+
+      /* ── CONTACT ── */
+      function Contact() {
+        return (
+          <section id="contact" className="section">
+            <div
+              className="container"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+              }}
+            >
+              <Reveal>
+                <div
+                  className="section-label"
+                  style={{ justifyContent: "center" }}
+                >
+                  Get In Touch
+                </div>
+                <h2 className="contact-heading">
+                  Let's Build
+                  <br />
+                  <em>Something</em>
+                  <br />
+                  Together.
+                </h2>
+              </Reveal>
+              <Reveal delay={100}>
+                <p className="contact-sub">
+                  Open to research collaborations, speaking engagements, and
+                  engineering opportunities in Healthcare AI and Biomedical NLP.
+                </p>
+              </Reveal>
+              <Reveal delay={200}>
+                <div className="contact-links">
+                  <a
+                    href="https://www.linkedin.com/in/charansaim/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="clink"
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                    LinkedIn
+                  </a>
+                  <a
+                    href="mailto:charansaimaddineni@gmail.com"
+                    className="clink"
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                    Email
+                  </a>
+                  <a href="https://github.com/charanking98" target="_blank" rel="noopener noreferrer" className="clink">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                    </svg>
+                    GitHub
+                  </a>
+                </div>
+              </Reveal>
+            </div>
+          </section>
+        );
+      }
+
+      /* ── FOOTER ── */
+      function Footer() {
+        return (
+          <footer>
+            <span>© 2026 Charan Sai Maddineni</span>
+            <span>Healthcare AI Researcher · Purdue University Northwest</span>
+          </footer>
+        );
+      }
+
+      /* ── APP ── */
+      function App() {
+        const [theme, setTheme] = useState("dark");
+        const toggle = () => {
+          const next = theme === "dark" ? "light" : "dark";
+          setTheme(next);
+          document.documentElement.setAttribute("data-theme", next);
+        };
+        return (
+          <>
+            <Nav theme={theme} toggle={toggle} />
+            <Hero />
+            <Ticker />
+            <About />
+            <Projects />
+            <Ticker />
+            <Research />
+            <Skills />
+            <Contact />
+            <Footer />
+          </>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>
